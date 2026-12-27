@@ -4,7 +4,7 @@ A small, illustrated design system inspired by Romanian folk tales, for personal
 
 **[See the guide](https://alexradunet.github.io/basm-design-system/)**: the story, how to use it, and a colour picker. To start a page of your own, copy [`template.html`](template.html).
 
-I made it to give all my projects and hobbies one look. A *basm* is a Romanian folk tale. The system is inspired by the old illustrations in the *basme* I grew up with, and by the colours in Sanzo Wada's *A Dictionary of Color Combinations*. The balaur is the many-headed dragon from those tales, and its heads are my hobbies and passions.
+I made it to give all my projects and hobbies one look. A *basm* is a Romanian folk tale. The system is inspired by the old illustrations in the *basme* I grew up with, and by the colours in Sanzo Wada's *A Dictionary of Color Combinations*.
 
 ## What it is
 
@@ -85,7 +85,7 @@ New heads always rise from the ground beside the others, never from a neck.
 <basm-art name="castle"></basm-art>
 ```
 
-There are ten: `dancer`, `sneaker`, `keyboard`, `kettlebell`, `laptop`, `castle`, `sun`, `mountains`, `balaur`, the dragon with three heads, and `book`, a book of tales. They are decoration, so screen readers skip them; add `label="..."` when one carries meaning. New ones go in the `things` list in `basm.js`, and follow four rules:
+There are ten: `dancer`, `sneaker`, `keyboard`, `kettlebell`, `laptop`, `castle`, `sun`, `mountains`, `dragon` (with three heads) and `book` (a book of tales). They are decoration, so screen readers skip them; add `label="..."` when one carries meaning. New ones go in the `things` list in `basm.js`, and follow four rules:
 
 1. Flat shapes in the palette's colours, with no gradients or shadows.
 2. Where two parts meet, a carved gap in the background's colour, not an outline.
