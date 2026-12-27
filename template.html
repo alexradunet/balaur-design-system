@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Name</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="basm.css">
+  <script src="basm.js"></script>
+  <style>body { background: var(--ground); }</style>
+</head>
+<body>
+  <main class="bento">
+    <header class="tile band--sun" style="--span: 7">
+      <h1 class="display">Your<br>Name</h1>
+      <p class="lede" style="margin-top: var(--space-5)">One line that says who you are.</p>
+    </header>
+    <div class="tile tile--figure" style="--span: 5">
+      <basm-figure heads="1" fit="cover"></basm-figure>
+    </div>
+
+    <section class="tile stack" style="--span: 6">
+      <p class="tile-label">About</p>
+      <h2>What you do now.</h2>
+      <p>Two or three sentences about the thing you already do. Keep it short, and say what you would tell a friend.</p>
+      <p><a class="button" href="#">The next step</a></p>
+    </section>
+    <a class="tile tile--art band--carmine stack" style="--span: 3" href="#">
+      <p class="tile-label">Project</p>
+      <h3>A project</h3>
+      <p>What it is, in one line.</p>
+      <basm-art name="laptop"></basm-art>
+    </a>
+    <a class="tile tile--art band--forest stack" style="--span: 3" href="#">
+      <p class="tile-label">Project</p>
+      <h3>Another one</h3>
+      <p>What it is, in one line.</p>
+      <basm-art name="castle"></basm-art>
+    </a>
+
+    <section class="tile stack" style="--span: 7">
+      <p class="tile-label">Notes</p>
+      <ul class="note-list">
+        <li><span class="tag tag--forest">Code</span><a href="#">Something you learned</a></li>
+        <li><span class="tag tag--carmine">Move</span><a href="#">Something you tried</a></li>
+      </ul>
+    </section>
+    <footer class="tile band--lavender stack" style="--span: 5">
+      <p class="tile-label">Say hello</p>
+      <p class="large"><a href="mailto:you@example.com">you@example.com</a></p>
+      <p><a href="index.html">Made with Basm</a></p>
+    </footer>
+  </main>
+</body>
+</html>

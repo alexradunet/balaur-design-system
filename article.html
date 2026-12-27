@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A sample article · Basm</title>
+  <meta name="description" content="How long text looks in Basm: titles, lists, quotes, pictures, tables and code.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="basm.css">
+  <script src="basm.js"></script>
+</head>
+<body>
+  <main class="band">
+    <article class="article">
+      <p><a href="index.html#writing">Back to the guide</a></p>
+      <h1>A sample article</h1>
+      <p class="lede">This page shows how long text looks in Basm. Copy it and write your own.</p>
+      <p class="muted">A date goes here, and maybe a topic.</p>
+
+      <p>Everything on this page is plain HTML inside <code>&lt;article class="article"&gt;</code>. The class keeps the text in one column, in lines of a comfortable length, and puts more space above a title than below it. That way a title belongs to the text that follows.</p>
+
+      <h2>Lists</h2>
+      <p>Use a list when the order or the number of things matters:</p>
+      <ol>
+        <li>Say what the article is about in the first lines.</li>
+        <li>Give each part a title that says what is in it.</li>
+        <li>Stop when you have said it.</li>
+      </ol>
+      <p>Or when a sentence would have too many commas:</p>
+      <ul>
+        <li>short paragraphs</li>
+        <li>plain words
+          <ul><li>and a list inside a list, if you must</li></ul>
+        </li>
+        <li><a href="#pictures">links that say where they go</a></li>
+      </ul>
+
+      <h2>Quotes</h2>
+      <blockquote>
+        <p>A quote is larger than the text around it, with a bar in the accent colour at its side.</p>
+        <footer>Who said it, and <cite>where</cite></footer>
+      </blockquote>
+      <p>The text goes on after it as before.</p>
+
+      <h2 id="pictures">Pictures</h2>
+      <p>A picture and its caption go together in a <code>&lt;figure&gt;</code>.</p>
+      <figure>
+        <div class="tile band--sun"><basm-art name="mountains" label="Two mountains with fir trees and a moon" style="max-width: 300px; margin: 0 auto"></basm-art></div>
+        <figcaption>The caption is small and quiet. This one sits under a drawing in a tile.</figcaption>
+      </figure>
+
+      <h2>Tables</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="The four colours">
+        <table>
+          <caption>The four colours and their jobs</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Job</th><th scope="col">In combination 338</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sun</th><td>The bright one</td><td>Orange Yellow</td></tr>
+            <tr><th scope="row">Forest</th><td>The dark one</td><td>Dusky Green</td></tr>
+            <tr><th scope="row">Carmine</th><td>The strong one</td><td>Carmine Red</td></tr>
+            <tr><th scope="row">Lavender</th><td>The soft one</td><td>Grayish Lavender</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On a phone, a wide table scrolls sideways inside its own box, so the page stays still.</p>
+
+      <h2>Code</h2>
+      <h3>A smaller title</h3>
+      <p>Short code goes in the line, like <code>--sun</code>. Longer code gets a block:</p>
+      <pre tabindex="0" aria-label="Code"><code>&lt;article class="article"&gt;
+  &lt;h1&gt;A title&lt;/h1&gt;
+  &lt;p&gt;Your text.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+
+      <hr>
+      <p>A line like the one above marks a change of subject, or the end.</p>
+    </article>
+  </main>
+</body>
+</html>

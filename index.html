@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Basm design system</title>
+  <meta name="description" content="A small, illustrated design system inspired by Romanian folk tales, for personal sites and side projects. One stylesheet, one script, no build.">
+  <meta name="theme-color" content="#071413">
+  <meta property="og:title" content="Basm design system">
+  <meta property="og:description" content="A small, illustrated design system inspired by Romanian folk tales, for personal sites and side projects.">
+  <meta property="og:image" content="https://alexradunet.github.io/basm-design-system/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="basm.css">
+  <script src="basm.js"></script>
+  <script src="combinations.js"></script>
+  <style>
+    /* Only for this page: the swatches and the colour picker. */
+    html { scroll-padding-top: var(--space-4); }
+    /* Story tiles: the drawing on the left, the words on the right. In a narrow tile the drawing goes below. */
+    .story { display: flex; flex-flow: row-reverse wrap; align-items: center; align-content: flex-start; gap: var(--space-2); }
+    .story > div { flex: 1 1 300px; min-width: 0; }
+    .story > basm-art { flex: 0 1 200px; margin: 0 auto; }
+    .story > basm-art[name="laptop"] { translate: 0 -20px; }   /* it sits low in its frame */
+    /* On a tablet, keep the title and the dragon side by side. */
+    @media (min-width: 641px) and (max-width: 1000px) { .bento > header.tile[style] { grid-column: span 7; } .bento > header.tile + .tile { grid-column: span 5; } }
+    body { background: var(--ground); }
+    .swatch { min-height: 170px; display: flex; flex-direction: column; justify-content: flex-end; font-size: var(--text-s); line-height: 1.35; }
+    .swatch strong { font-size: var(--title-s); line-height: 1.2; }
+    .swatch span { display: block; }
+    .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--space-3); }
+    .combo { display: grid; grid-template-columns: 1fr 1fr; padding: 0; border: 0; background: none; color: inherit; font: 700 var(--text-s) var(--font); cursor: pointer; }
+    .combo i { height: 34px; }
+    .combo i:nth-child(1) { border-top-left-radius: 12px; }
+    .combo i:nth-child(2) { border-top-right-radius: 12px; }
+    .combo i:nth-child(3) { border-bottom-left-radius: 12px; }
+    .combo i:nth-child(4) { border-bottom-right-radius: 12px; }
+    .combo span { grid-column: 1 / -1; margin-top: 6px; padding: 2px 0; border-radius: 6px; }
+    .combo[aria-pressed="true"] span { background: var(--accent); color: var(--on-accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .tile pre { border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <main class="bento">
+    <header class="tile band--sun" style="--span: 7">
+      <h1 class="display">Basm</h1>
+      <p class="lede" style="margin-top: var(--space-5)">A small, illustrated design system inspired by Romanian folk tales.</p>
+      <p class="large" style="margin-top: var(--space-4)">Made for personal sites and side projects. One stylesheet, one script, no build.</p>
+      <p class="actions" style="margin-top: var(--space-4)"><a class="button" href="#start">Use it</a> <a class="button button--carmine" href="#colour">Choose your colours</a></p>
+    </header>
+    <div class="tile tile--figure" style="--span: 5">
+      <basm-figure heads="1" specs fit="cover"></basm-figure>
+    </div>
+
+    <h2 id="story">The story</h2>
+    <section class="tile story" style="--span: 6">
+      <div class="stack">
+        <h3>One style for everything I make</h3>
+        <p>I wanted one design system for all my projects and hobbies, so that they look like they belong together. It follows my own tastes and preferences.</p>
+      </div>
+      <basm-art name="laptop"></basm-art>
+    </section>
+    <section class="tile band--forest story" style="--span: 6">
+      <div class="stack">
+        <h3>A dragon with many heads</h3>
+        <p>A <i lang="ro">basm</i> is a Romanian folk tale, and this system is inspired by the old illustrations in the ones I grew up with. The <i lang="ro">balaur</i> is their dragon. Its many heads are my hobbies and passions, each with a design of its own.</p>
+      </div>
+      <basm-art name="balaur"></basm-art>
+    </section>
+    <section class="tile story" style="--span: 6">
+      <div class="stack">
+        <h3>Colours from a Japanese book</h3>
+        <p>I was also inspired by Sanzo Wada's <cite>A Dictionary of Color Combinations</cite>. I picked the combinations from it that suit the dragon and the rest of the system.</p>
+      </div>
+      <basm-art name="sun"></basm-art>
+    </section>
+    <section class="tile story" style="--span: 6">
+      <div class="stack">
+        <h3>Easy to read</h3>
+        <p>I chose the colours carefully, so that all the text stays readable. The layout is simple too: one idea in each tile, so that you can follow a page without much effort.</p>
+      </div>
+      <basm-art name="castle"></basm-art>
+    </section>
+    <section class="tile band--lavender stack" style="--span: 12; min-height: 0">
+      <h3>Now it can be yours too</h3>
+      <p class="large">Use it for a portfolio, a blog, a small app or a page for your cat. Choose your colours, keep the parts you need and leave the rest, dragon included.</p>
+    </section>
+
+    <h2 id="start">Use it</h2>
+    <section class="tile stack" style="--span: 7">
+      <h3>1. Copy the files</h3>
+      <p>Take <code>basm.css</code>, <code>basm.js</code> and the <code>fonts</code> folder from <a href="https://github.com/alexradunet/basm-design-system">the repository</a> and put them next to your page. Your site then depends on nobody else's.</p>
+      <p>The version is on the first line of <code>basm.css</code>. Before you copy a newer one, read <a href="https://github.com/alexradunet/basm-design-system/blob/main/CHANGELOG.md">what changed</a>.</p>
+      <h3>2. Add two lines</h3>
+      <pre tabindex="0" aria-label="Code"><code>&lt;link rel="stylesheet" href="basm.css"&gt;
+&lt;script src="basm.js"&gt;&lt;/script&gt;</code></pre>
+      <p>The script is only for the drawings. Leave it out if you don't use them.</p>
+    </section>
+    <section class="tile band--lavender stack" style="--span: 5">
+      <h3>3. Or start from the template</h3>
+      <p class="large">A complete homepage made of tiles. Copy it and put your own words in.</p>
+      <p><a class="button" href="template.html">Open the template</a></p>
+    </section>
+    <section class="tile stack" style="--span: 6">
+      <h3>Tiles</h3>
+      <p>Put everything in tiles, with one idea in each. <code>--span</code> is how many of the 12 columns a tile takes. On a phone they stack.</p>
+      <pre tabindex="0" aria-label="Code"><code>&lt;main class="bento"&gt;
+  &lt;section class="tile band--sun" style="--span: 8"&gt;
+    …
+  &lt;/section&gt;
+  &lt;section class="tile" style="--span: 4"&gt;
+    …
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+    </section>
+    <section class="tile stack" style="--span: 6">
+      <h3>Keeping it calm</h3>
+      <ul>
+        <li>Give each row one big tile, so the eye knows where to start.</li>
+        <li>Show two or three strong colours at a time, and leave the other tiles plain.</li>
+        <li>Save the bright colour for what matters most.</li>
+        <li>Give every tile a title or a label.</li>
+        <li>Don't put tiles inside tiles.</li>
+      </ul>
+      <p>Clear gaps between things can make a page easier to take in, especially if you get distracted easily.</p>
+    </section>
+
+    <h2 id="colour">Colour</h2>
+    <div class="tile band--sun swatch" style="--span: 3"><strong>Sun</strong><span id="c-sun"></span>The bright one</div>
+    <div class="tile band--forest swatch" style="--span: 3"><strong>Forest</strong><span id="c-forest"></span>The dark one</div>
+    <div class="tile band--carmine swatch" style="--span: 3"><strong>Carmine</strong><span id="c-carmine"></span>The strong one</div>
+    <div class="tile band--lavender swatch" style="--span: 3"><strong>Lavender</strong><span id="c-lavender"></span>The soft one</div>
+    <section class="tile stack" style="--span: 12">
+      <h3>Choose your own</h3>
+      <p class="large">Basm's colours come from <cite>A Dictionary of Color Combinations</cite> by the Japanese artist Sanzo Wada. Number 338 is only where it starts. Pick another and this whole page changes with it.</p>
+      <div class="combos" id="combos" role="group" aria-label="Colour combinations"></div>
+      <p class="actions"><button class="button" type="button" id="surprise">Surprise me</button></p>
+      <p id="picked" role="status"></p>
+      <pre tabindex="0" aria-label="Code"><code id="combo-code"></code></pre>
+      <p class="actions"><button class="button" type="button" id="copy">Copy these lines</button></p>
+      <p>Paste them into your own stylesheet, loaded after <code>basm.css</code>. That is the whole change: tiles, buttons, dark pages and drawings follow.</p>
+    </section>
+    <section class="tile stack" style="--span: 7">
+      <h3>Any of them is safe to pick</h3>
+      <p>The book has 108 combinations of four colours. These 36 are the ones that stay readable here: every text has a contrast of at least 4.5 to 1 with its background, and the dragon shows up on every tile.</p>
+      <p>The names stay the same whatever the hue, because each colour has a job. Sun can be blue.</p>
+    </section>
+    <section class="tile stack" style="--span: 5">
+      <h3>Dark first</h3>
+      <p>Pages are dark. For light, or to follow the visitor's device, set one attribute:</p>
+      <pre tabindex="0" aria-label="Code"><code>&lt;html data-theme="light"&gt;
+&lt;html data-theme="system"&gt;</code></pre>
+      <p><button class="button" type="button" id="theme">Switch light and dark</button></p>
+    </section>
+
+    <h2 id="type">Type and parts</h2>
+    <section class="tile stack" style="--span: 6">
+      <p class="display" aria-hidden="true">Aa</p>
+      <p class="large">One typeface for everything: Bricolage Grotesque, with all the Romanian letters. Ă Â Î Ș Ț</p>
+      <h3>A title in a tile</h3>
+      <p>Body text is 19 pixels, in lines short enough to follow. <a href="#type">Links look like this.</a></p>
+      <p class="muted">Muted text is for dates and small details.</p>
+    </section>
+    <section class="tile stack" style="--span: 6">
+      <p class="tile-label">A label</p>
+      <p class="actions"><a class="button" href="#type">A button</a> <a class="button button--carmine" href="#type">Another button</a></p>
+      <ul class="note-list">
+        <li><span class="tag tag--forest">Code</span><a href="#type">A list of notes</a></li>
+        <li><span class="tag tag--carmine">Move</span><a href="#type">With a tag for each topic</a></li>
+        <li><span class="tag">Sound</span><a href="#type">In any of the colours</a></li>
+      </ul>
+    </section>
+
+    <h2 id="writing">Writing and forms</h2>
+    <section class="tile stack" style="--span: 6">
+      <h3>Long text</h3>
+      <p>Put a post in <code>class="article"</code> and write plain HTML. Titles, lists, quotes, pictures, tables and code all have a style.</p>
+      <blockquote><p>A quote looks like this.</p></blockquote>
+      <table>
+        <thead><tr><th scope="col">A table</th><th scope="col">Looks like this</th></tr></thead>
+        <tbody><tr><th scope="row">With rows</th><td>And lines between them</td></tr></tbody>
+      </table>
+      <p><a class="button" href="article.html">Open the sample article</a></p>
+    </section>
+    <section class="tile stack" style="--span: 6">
+      <h3>Form fields</h3>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <p class="hint" id="f-name-hint">However you like to be called.</p>
+        <input id="f-name" type="text" aria-describedby="f-name-hint">
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" type="email" value="ana.example.com" aria-invalid="true" aria-describedby="f-email-error">
+        <p class="message message--error" id="f-email-error"><strong>Error:</strong> the address needs an @, like ana@example.com.</p>
+      </div>
+      <div class="field">
+        <label for="f-topic">Topic</label>
+        <select id="f-topic"><option>A project</option><option>A question</option><option>The dragon</option></select>
+      </div>
+      <label class="check"><input type="checkbox" checked> Send me a copy</label>
+    </section>
+    <section class="tile band--lavender stack" style="--span: 6">
+      <h3>On any colour</h3>
+      <p>Fields take the text colour of their tile, so they stay readable on all of them.</p>
+      <div class="field">
+        <label for="f-note">Message</label>
+        <textarea id="f-note"></textarea>
+      </div>
+      <fieldset>
+        <legend style="margin-bottom: var(--space-3)">How many heads?</legend>
+        <label class="check"><input type="radio" name="heads" checked> One is enough</label>
+        <label class="check"><input type="radio" name="heads"> Three, like in the tales</label>
+      </fieldset>
+    </section>
+    <section class="tile stack" style="--span: 6">
+      <h3>Messages</h3>
+      <p class="message message--success"><strong>Sent:</strong> thank you, I will write back.</p>
+      <p class="message message--warning"><strong>Careful:</strong> this can't be undone.</p>
+      <p class="message message--error"><strong>Error:</strong> it didn't send. Try again.</p>
+      <p>Their colours don't change with the combination. Always start with a word that says what it is, for people who don't see the colour.</p>
+      <pre tabindex="0" aria-label="Code"><code>&lt;div class="field"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" type="text"&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <h2 id="drawings">Drawings</h2>
+    <section class="tile stack" style="--span: 7">
+      <h3>Four rules keep them one family</h3>
+      <ol>
+        <li>Flat shapes in your four colours, with no gradients or shadows.</li>
+        <li>Where two parts meet, a carved gap, not an outline.</li>
+        <li>Cut marks for texture: thick in the middle, pointed at both ends.</li>
+        <li>Black only for things that are black, such as glasses, piano keys and screens.</li>
+      </ol>
+      <p>And one for the dragon: new heads rise from the ground beside the others, never from a neck.</p>
+    </section>
+    <section class="tile stack" style="--span: 5">
+      <h3>In a page, or anywhere else</h3>
+      <pre tabindex="0" aria-label="Code"><code>&lt;basm-art name="castle"&gt;&lt;/basm-art&gt;
+&lt;basm-figure specs&gt;&lt;/basm-figure&gt;</code></pre>
+      <p>The second one is the dragon. <code>specs</code> gives it the glasses, and <code>heads="3"</code> gives it more heads.</p>
+      <p>Outside a page, each drawing is a function that returns an SVG, for a video or a script:</p>
+      <pre tabindex="0" aria-label="Code"><code>require('./basm.js').art('castle')</code></pre>
+    </section>
+    <div class="tile tile--art" style="--span: 4"><p><code>dancer</code></p><basm-art name="dancer"></basm-art></div>
+    <div class="tile tile--art band--sun" style="--span: 4"><p><code>sneaker</code></p><basm-art name="sneaker"></basm-art></div>
+    <div class="tile tile--art" style="--span: 4"><p><code>keyboard</code></p><basm-art name="keyboard"></basm-art></div>
+    <div class="tile tile--art band--forest" style="--span: 4"><p><code>kettlebell</code></p><basm-art name="kettlebell"></basm-art></div>
+    <div class="tile tile--art band--lavender" style="--span: 4"><p><code>laptop</code></p><basm-art name="laptop"></basm-art></div>
+    <div class="tile tile--art" style="--span: 4"><p><code>castle</code></p><basm-art name="castle"></basm-art></div>
+    <div class="tile tile--art" style="--span: 4"><p><code>sun</code></p><basm-art name="sun"></basm-art></div>
+    <div class="tile tile--art band--carmine" style="--span: 4"><p><code>mountains</code></p><basm-art name="mountains"></basm-art></div>
+    <div class="tile tile--art band--forest" style="--span: 4"><p><code>balaur</code></p><basm-art name="balaur"></basm-art></div>
+
+    <footer class="tile band--forest stack" style="--span: 12; min-height: 0">
+      <p class="large" style="max-width: none">Made by <a href="https://alexradu.net">Alex Radu</a> in Romania. Free to use under the MIT licence, with the code <a href="https://github.com/alexradunet/basm-design-system">on GitHub</a>.</p>
+    </footer>
+  </main>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    // Colours: put a combination on the page, and show the lines that do it.
+    var SLOTS = ['sun', 'forest', 'carmine', 'lavender'], buttons = {};
+    function choose(row) {
+      var style = document.documentElement.style, lines = [':root {', '  /* Sanzo Wada, combination ' + row[0] + ' */'];
+      function set(name, value, note) { style.setProperty(name, value); lines.push('  ' + name + ': ' + value + ';' + (note ? '  /* ' + note + ' */' : '')); }
+      SLOTS.forEach(function (slot, i) {
+        set('--' + slot, row[i + 1][0], row[i + 1][1]);
+        $('c-' + slot).textContent = row[i + 1][0] + ', ' + row[i + 1][1];
+      });
+      set('--on-sun', 'var(--' + row[5] + ')'); set('--on-carmine', 'var(--' + row[6] + ')'); set('--on-lavender', 'var(--' + row[7] + ')');
+      $('combo-code').textContent = lines.join('\n') + '\n}';
+      $('picked').textContent = 'Combination ' + row[0] + ': ' + [1, 2, 3, 4].map(function (i) { return row[i][1]; }).join(', ') + '.';
+      for (var n in buttons) buttons[n].setAttribute('aria-pressed', String(+n === row[0]));
+      $('copy').textContent = 'Copy these lines';
+    }
+    COMBINATIONS.forEach(function (row) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'combo';
+      b.setAttribute('aria-label', 'Combination ' + row[0] + ': ' + [1, 2, 3, 4].map(function (i) { return row[i][1]; }).join(', '));
+      b.innerHTML = [1, 2, 3, 4].map(function (i) { return '<i style="background:' + row[i][0] + '"></i>'; }).join('') + '<span>' + row[0] + '</span>';
+      b.onclick = function () { choose(row); };
+      buttons[row[0]] = b; $('combos').appendChild(b);
+    });
+    $('surprise').onclick = function () {
+      var others = COMBINATIONS.filter(function (row) { return buttons[row[0]].getAttribute('aria-pressed') !== 'true'; });
+      choose(others[Math.floor(Math.random() * others.length)]);
+    };
+    $('copy').onclick = function () {
+      navigator.clipboard.writeText($('combo-code').textContent).then(function () { $('copy').textContent = 'Copied'; },
+        function () { $('copy').textContent = 'Could not copy. Select the lines instead.'; });
+    };
+    choose(COMBINATIONS.find(function (row) { return row[0] === 338; }));
+
+    $('theme').onclick = function () {
+      var root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    };
+  </script>
+</body>
+</html>
