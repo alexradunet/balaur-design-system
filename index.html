@@ -22,7 +22,10 @@
     .story > div { flex: 1 1 300px; min-width: 0; }
     .story > basm-art { flex: 0 1 200px; margin: 0 auto; }
     .story > basm-art[name="laptop"] { translate: 0 -20px; }   /* it sits low in its frame */
-    /* On a tablet, keep the title and the dragon side by side. */
+    /* The book at the top is as large as its tile. */
+    .cover { justify-content: center; }
+    .cover basm-art { max-width: 560px; margin: auto; padding: 0; }
+    /* On a tablet, keep the title and the book side by side. */
     @media (min-width: 641px) and (max-width: 1000px) { .bento > header.tile[style] { grid-column: span 7; } .bento > header.tile + .tile { grid-column: span 5; } }
     body { background: var(--ground); }
     .swatch { min-height: 170px; display: flex; flex-direction: column; justify-content: flex-end; font-size: var(--text-s); line-height: 1.35; }
@@ -49,8 +52,8 @@
       <p class="large" style="margin-top: var(--space-4)">Made for personal sites and side projects. One stylesheet, one script, no build.</p>
       <p class="actions" style="margin-top: var(--space-4)"><a class="button" href="#start">Use it</a> <a class="button button--carmine" href="#colour">Choose your colours</a></p>
     </header>
-    <div class="tile tile--figure" style="--span: 5">
-      <basm-figure heads="1" specs fit="cover"></basm-figure>
+    <div class="tile tile--art cover" style="--span: 5">
+      <basm-art name="book" label="An open book of tales, with a castle, fir trees and the sun standing up from its pages"></basm-art>
     </div>
 
     <h2 id="story">The story</h2>
@@ -251,9 +254,10 @@
     <div class="tile tile--art band--forest" style="--span: 4"><p><code>kettlebell</code></p><basm-art name="kettlebell"></basm-art></div>
     <div class="tile tile--art band--lavender" style="--span: 4"><p><code>laptop</code></p><basm-art name="laptop"></basm-art></div>
     <div class="tile tile--art" style="--span: 4"><p><code>castle</code></p><basm-art name="castle"></basm-art></div>
-    <div class="tile tile--art" style="--span: 4"><p><code>sun</code></p><basm-art name="sun"></basm-art></div>
-    <div class="tile tile--art band--carmine" style="--span: 4"><p><code>mountains</code></p><basm-art name="mountains"></basm-art></div>
-    <div class="tile tile--art band--forest" style="--span: 4"><p><code>balaur</code></p><basm-art name="balaur"></basm-art></div>
+    <div class="tile tile--art" style="--span: 3"><p><code>sun</code></p><basm-art name="sun"></basm-art></div>
+    <div class="tile tile--art band--carmine" style="--span: 3"><p><code>mountains</code></p><basm-art name="mountains"></basm-art></div>
+    <div class="tile tile--art band--forest" style="--span: 3"><p><code>balaur</code></p><basm-art name="balaur"></basm-art></div>
+    <div class="tile tile--art band--sun" style="--span: 3"><p><code>book</code></p><basm-art name="book"></basm-art></div>
 
     <footer class="tile band--forest stack" style="--span: 12; min-height: 0">
       <p class="large" style="max-width: none">Made by <a href="https://alexradu.net">Alex Radu</a> in Romania. Free to use under the MIT licence, with the code <a href="https://github.com/alexradunet/basm-design-system">on GitHub</a>.</p>

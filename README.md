@@ -10,7 +10,7 @@ I made it to give all my projects and hobbies one look. A *basm* is a Romanian f
 
 - **A look**: flat blocks of colour, one typeface, and drawings that seem carved.
 - **A small CSS framework**: plain HTML is styled as it is, and a few classes do the rest.
-- **A set of drawings**: a dragon with as many as 12 heads, and nine smaller drawings, all recoloured by the palette.
+- **A set of drawings**: a dragon with as many as 12 heads, and ten smaller drawings, all recoloured by the palette.
 - **Made to be easy to read**: lines of a comfortable length, one idea in each tile, and colour combinations checked for contrast.
 
 It has the basic form fields, but no dialogs, tabs or dropdown menus. For a large application, choose a bigger system.
@@ -85,7 +85,7 @@ New heads always rise from the ground beside the others, never from a neck.
 <basm-art name="castle"></basm-art>
 ```
 
-There are nine: `dancer`, `sneaker`, `keyboard`, `kettlebell`, `laptop`, `castle`, `sun`, `mountains` and `balaur`, the dragon with three heads. They are decoration, so screen readers skip them; add `label="..."` when one carries meaning. New ones go in the `things` list in `basm.js`, and follow four rules:
+There are ten: `dancer`, `sneaker`, `keyboard`, `kettlebell`, `laptop`, `castle`, `sun`, `mountains`, `balaur`, the dragon with three heads, and `book`, a book of tales. They are decoration, so screen readers skip them; add `label="..."` when one carries meaning. New ones go in the `things` list in `basm.js`, and follow four rules:
 
 1. Flat shapes in the palette's colours, with no gradients or shadows.
 2. Where two parts meet, a carved gap in the background's colour, not an outline.
